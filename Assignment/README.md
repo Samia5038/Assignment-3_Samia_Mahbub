@@ -8,50 +8,6 @@ EventHive is a small event booking database built with PostgreSQL. Organizers cr
 
 [View the EventHive ERD](https://drawsql.app/teams/samia-5/diagrams/eventhive-erd)
 
-The diagram shows the fields, types, keys, constraints and relationships.
-
-```mermaid
-erDiagram
-    USERS {
-        BIGINT id PK "generated identity"
-        TEXT name "required"
-        TEXT email UK "required"
-        TEXT password "required, hashed"
-        TEXT role "required, default attendee; attendee or organizer"
-        TIMESTAMPTZ created_at "required, default now"
-        TIMESTAMPTZ updated_at "required, default now"
-    }
-
-    EVENTS {
-        BIGINT id PK "generated identity"
-        TEXT title "required, not unique"
-        TEXT description "required"
-        TEXT category "required"
-        TIMESTAMPTZ date "required"
-        TEXT location "required"
-        INTEGER total_seats "required, greater than zero"
-        INTEGER available_seats "required, zero to total_seats"
-        NUMERIC price "NUMERIC(10,2), required, zero or more"
-        BIGINT organizer_id FK "users.id, required"
-        TIMESTAMPTZ created_at "required, default now"
-        TIMESTAMPTZ updated_at "required, default now"
-    }
-
-    BOOKINGS {
-        BIGINT id PK "generated identity"
-        BIGINT event_id FK "events.id, required"
-        BIGINT attendee_id FK "users.id, required"
-        INTEGER tickets_booked "required, at least one"
-        NUMERIC total_price "NUMERIC(12,2), required, fixed at booking time"
-        TEXT status "required, default confirmed; confirmed or cancelled"
-        TIMESTAMPTZ created_at "required, default now"
-        TIMESTAMPTZ updated_at "required, default now"
-    }
-
-    USERS ||--o{ EVENTS : "organizes / has organizer"
-    USERS ||--o{ BOOKINGS : "makes / has attendee"
-    EVENTS ||--o{ BOOKINGS : "receives / is for"
-```
 
 ## Tables
 
